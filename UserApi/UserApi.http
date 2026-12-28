@@ -1,0 +1,40 @@
+@UserApi_HostAddress = http://localhost:5064
+
+GET {{UserApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+@host = http://localhost:5064
+@apiKey = dev-api-key
+
+### Get all users
+GET {{host}}/api/users
+X-API-Key: {{apiKey}}
+
+### Get one user
+GET {{host}}/api/users/1
+X-API-Key: {{apiKey}}
+
+### Create a user
+POST {{host}}/api/users
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Katherine Johnson",
+  "email": "katherine@example.com"
+}
+
+### Update a user
+PUT {{host}}/api/users/1
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Ada Byron",
+  "email": "ada.byron@example.com"
+}
+
+### Delete a user
+DELETE {{host}}/api/users/2
+X-API-Key: {{apiKey}}
